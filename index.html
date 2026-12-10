@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Мой текстовик</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -17,255 +17,355 @@
       --text-dim: #9a9aa6;
       --text-muted: #63636e;
       --accent: #d4ff3f;
-      --accent-dim: rgba(212, 255, 63, 0.14);
       --danger: #ff5757;
       --radius: 16px;
       --radius-sm: 12px;
-      --nav-h: 68px;
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
     body {
-      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 20px);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      padding: 12px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
     }
 
-    .app {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px 14px 24px;
+    .container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    /* Header */
-    .topbar {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      padding: 2px 2px 6px;
+      padding: 0 4px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
- 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(212, 255, 63, 0.65);
+      background-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
 
     .brand-title {
-      font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    .model-pill {
-      font-size: 11px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--text-dim);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* Views */
-    .view {
-      display: none;
-      animation: fadeIn 0.18s ease;
-    }
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Labels */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .char-count {
+      font-size: 13px;
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .meta-counter {
-      font-size: 11px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--text-muted);
-    }
-
-    /* Input Card */
-    .input-card {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px 10px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .input-card:focus-within {
-      border-color: rgba(212, 255, 63, 0.45);
-      box-shadow: 0 0 0 3px rgba(212, 255, 63, 0.08);
-    }
-
-    textarea, input[type="text"], input[type="password"], select {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 16px;
-      line-height: 1.48;
-      outline: none;
-      resize: none;
-    }
-
-    textarea::placeholder, input::placeholder {
-      color: var(--text-muted);
-    }
-
-    #seedInput {
-      min-height: 92px;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    .input-footer {
+    .action-chips {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .icon-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Modifiers */
-    .modifiers-wrap {
-      margin-top: 12px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
     }
 
     .chip {
-      appearance: none;
-      background: var(--surface);
+      flex: 1;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text-dim);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
-      padding: 7px 11px;
-      border-radius: 999px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: all 0.16s ease;
-      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .chip:active {
-      transform: scale(0.95);
+      transform: scale(0.97);
+      background: var(--surface-3);
     }
 
     .chip.active {
-      background: var(--accent-dim);
-      border-color: rgba(212, 255, 63, 0.55);
+      background: rgba(212, 255, 63, 0.1);
+      border-color: var(--accent);
       color: var(--accent);
-      font-weight: 600;
     }
 
-    /* Action Buttons */
-    .actions-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
+    .chip-clear {
+      color: var(--danger);
+      border-color: rgba(255, 87, 87, 0.2);
     }
 
-    .btn {
-      appearance: none;
+    .chip-clear:active {
+      background: rgba(255, 87, 87, 0.1);
+    }
+
+    .editor-wrapper {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    .editor-wrapper:focus-within {
+      border-color: var(--border-strong);
+    }
+
+    textarea {
+      flex: 1;
+      width: 100%;
+      background: transparent;
+      border: none;
+      resize: none;
+      outline: none;
       color: var(--text);
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 13px 14px;
-      border-radius: var(--radius-sm);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .editor-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .editor-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
+    }
+
+    .editor-btn:active {
+      background: var(--surface-3);
+    }
+
+    .floating-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #d4ff3f 0%, #b8e61c 100%);
+      color: #000;
+      border: none;
+      padding: 16px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(212, 255, 63, 0.25);
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .floating-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 2px 8px rgba(212, 255, 63, 0.15);
     }
 
-    .btn:disabled {
-      opacity: 0.45;
+    .floating-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--surface-3);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
+      border: 1px solid var(--border);
     }
 
-    .btn-primary {
-      grid-column: 1 / -1;
-      background: var(--text);
-      color: #09090b;
-      border-color: transparent;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 16px;
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
     }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <span class="brand-title">Текстовик</span>
+      </div>
+      <div class="char-count" id="charCount">0 символов</div>
+    </div>
+
+    <div class="action-chips">
+      <button class="chip" id="chipDirty">Грязнее</button>
+      <button class="chip" id="chipRhythm">Ритм</button>
+      <button class="chip chip-clear" id="chipClear">Сброс</button>
+    </div>
+
+    <div class="editor-wrapper">
+      <textarea id="textarea" placeholder="Напиши что-нибудь..." spellcheck="false"></textarea>
+      <div class="editor-footer">
+        <button class="editor-btn" id="btnCaps">Caps</button>
+        <button class="editor-btn" id="btnReplace">А -> @</button>
+      </div>
+    </div>
+
+    <button class="floating-btn" id="mainButton">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Сгенерировать</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const textarea = document.getElementById('textarea');
+    const charCount = document.getElementById('charCount');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    textarea.addEventListener('input', () => {
+      charCount.textContent = `${textarea.value.length} символов`;
+    });
+
+    // Функция замены символов
+    function modifyText(fn) {
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const selected = textarea.value.substring(start, end);
+      const textToProcess = selected || textarea.value;
+
+      if (!textToProcess) {
+        showToast('Поле пустое');
+        return;
+      }
+
+      const res = fn(textToProcess);
+
+      if (selected) {
+        textarea.value = textarea.value.substring(0, start) + res + textarea.value.substring(end);
+        textarea.setSelectionRange(start, start + res.length);
+      } else {
+        textarea.value = res;
+      }
+      charCount.textContent = `${textarea.value.length} символов`;
+    }
+
+    // Кнопка "Грязнее" (добавляет шум в конце)
+    document.getElementById('chipDirty').addEventListener('click', () => {
+      modifyText(text => {
+        const noise = ['!!!', '...', '??', '...хм', '— это факт.'];
+        const randomNoise = noise[Math.floor(Math.random() * noise.length)];
+        return text.trimEnd() + randomNoise;
+      });
+    });
+
+    // Кнопка "Ритм" (разбивает по строкам)
+    document.getElementById('chipRhythm').addEventListener('click', () => {
+      modifyText(text => {
+        return text.trim().split(/\s+/).join('\n');
+      });
+    });
+
+    // Кнопка "Сброс"
+    document.getElementById('chipClear').addEventListener('click', () => {
+      textarea.value = '';
+      charCount.textContent = '0 символов';
+      showToast('Текст очищен');
+    });
+
+    // Кнопка "Caps"
+    document.getElementById('btnCaps').addEventListener('click', () => {
+      modifyText(text => text.toUpperCase());
+    });
+
+    // Кнопка "А -> @"
+    document.getElementById('btnReplace').addEventListener('click', () => {
+      modifyText(text => text.replace(/а/gi, '@'));
+    });
+
+    // Гланая кнопка "Сгенерировать"
+    document.getElementById('mainButton').addEventListener('click', () => {
+      if (!textarea.value.trim()) {
+        showToast('Напиши хотя бы слово');
+        return;
+      }
+
+      if (tg) {
+        tg.sendData(textarea.value);
+      } else {
+        showToast('Отправлено (Telegram не найден)');
+      }
+    });
+
+    // Сохранение в LocalStorage
+    textarea.addEventListener('input', () => {
+      localStorage.setItem('text', textarea.value);
+    });
+
+    const saved = localStorage.getItem('text');
+    if (saved !== null) {
+      textarea.value = saved;
+      charCount.textContent = `${textarea.value.length} символов`;
+    }
+  </script>
+</body>
+</html>
