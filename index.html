@@ -16,6 +16,7 @@
       --accent: #e4e4e7;
       --accent-text: #09090b;
       --danger: #ef4444;
+      --ok: #22c55e;
     }
 
     * {
@@ -115,6 +116,16 @@
       font-weight: 600;
     }
 
+    button.danger-btn {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    button.ok-btn {
+      color: var(--ok);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
     button:disabled {
       opacity: 0.45;
       pointer-events: none;
@@ -140,19 +151,35 @@
 
     .output-actions button {
       flex: 1;
-      padding: 9px;
+      padding: 9px 6px;
       font-size: 13px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      min-height: 22px;
     }
 
     .status {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 8px;
-      min-height: 18px;
     }
 
     .status.error {
       color: var(--danger);
+    }
+
+    .stop-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.4);
+      display: none;
     }
 
     .draft-area {
@@ -179,7 +206,8 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      gap: 4px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
       z-index: 100;
     }
 
@@ -189,7 +217,7 @@
       border: none;
       color: var(--muted);
       padding: 8px 4px;
-      font-size: 13px;
+      font-size: 12px;
       border-radius: 8px;
     }
 
@@ -200,7 +228,220 @@
     }
 
     .field-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Референс */
+    details.ref-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    details.ref-box summary {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.ref-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.ref-box textarea {
+      margin-top: 10px;
+      background: var(--bg);
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Переключатель проходов фильтрации */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .filter-bar span {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .seg-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 6px 9px;
+      font-size: 12px;
+      border-radius: 7px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+
+    .seg-btn.active {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Блок разбора ошибки */
+    .mistake-box {
+      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+    }
+
+    .mistake-box input {
+      margin-bottom: 8px;
+      background: var(--bg);
+      padding: 9px 10px;
+      font-size: 14px;
+    }
+
+    /* Прямой эфир */
+    .live-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      margin-right: 6px;
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .live-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 55vh;
+      max-height: calc(100vh - 235px);
+      overflow-y: auto;
+      padding-bottom: 10px;
+    }
+
+    .msg {
+      padding: 11px 13px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      font-size: 14.5px;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+    }
+
+    .msg.user {
+      background: var(--surface-2);
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .msg.ai {
+      background: var(--surface);
+      align-self: stretch;
+    }
+
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .msg-actions button {
+      padding: 5px 8px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .live-input-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: flex-end;
+    }
+
+    .live-input-bar textarea {
+      min-height: 44px;
+      max-height: 110px;
+      padding: 10px 12px;
+      resize: none;
+    }
+
+    .live-input-bar button {
+      padding: 11px 14px;
+      height: 44px;
+      white-space: nowrap;
+    }
+
+    /* Память в настройках */
+    .memory-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .memory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .memory-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .memory-item button {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -214,22 +455,81 @@
         <textarea id="seedInput" rows="3" placeholder="Например: он не играет тупого, он играет умного..."></textarea>
       </div>
 
+      <details class="ref-box" id="refDetails">
+        <summary>
+          <span>Референс готового трека</span>
+          <span class="badge" id="refBadge">пусто</span>
+        </summary>
+        <textarea id="refInput" rows="4" placeholder="Вставь сюда куплет или текст трека, чей вайб, ритм и механику панчей хочешь перенять..."></textarea>
+      </details>
+
+      <div class="filter-bar">
+        <span>Фильтрация:</span>
+        <div class="seg-group">
+          <button class="seg-btn" id="pass-1" onclick="setFilterPasses(1)">1 (сыро)</button>
+          <button class="seg-btn" id="pass-2" onclick="setFilterPasses(2)">2 (критик)</button>
+          <button class="seg-btn active" id="pass-3" onclick="setFilterPasses(3)">3 (макс)</button>
+        </div>
+      </div>
+
       <div class="btn-grid">
         <button onclick="runAI('angles')">10 сырых углов</button>
         <button onclick="runAI('clash')">Столкнуть сферы</button>
-        <button class="primary btn-full" onclick="runAI('lines')">Развернуть в строки</button>
+        <button onclick="runAI('ref')">Панчи по референсу</button>
+        <button class="primary" onclick="runAI('lines')">Развернуть в строки</button>
       </div>
 
-      <div id="statusMsg" class="status"></div>
+      <div class="status-row">
+        <div id="statusMsg" class="status"></div>
+        <button id="stopGenBtn" class="stop-btn" onclick="abortActiveStream()">Стоп</button>
+      </div>
 
       <div id="outputBox" class="output-box" style="display:none;"></div>
+
       <div id="outputActions" class="output-actions" style="display:none;">
         <button onclick="copyOutput()">Копировать</button>
         <button onclick="sendToDraft()">+ В черновик</button>
+        <button onclick="runExtraFilter()">Ещё фильтр</button>
+      </div>
+
+      <div id="feedbackActions" class="output-actions" style="display:none;">
+        <button class="ok-btn" onclick="learnGood(document.getElementById('outputBox').textContent)">👍 Зашло (запомнить)</button>
+        <button class="danger-btn" onclick="openMistakeBox()">👎 Ошибка (учить)</button>
+      </div>
+
+      <div id="mistakeBox" class="mistake-box">
+        <input type="text" id="mistakeNote" placeholder="Что именно не так? (можно пустым — сам разберёт)" />
+        <div class="output-actions" style="margin-top:0;">
+          <button class="danger-btn" onclick="submitMistake()">Записать урок в память</button>
+          <button onclick="closeMistakeBox()">Отмена</button>
+        </div>
       </div>
     </div>
 
-    <!-- ВКЛАДКА 2: ЧЕРНОВИК -->
+    <!-- ВКЛАДКА 2: ПРЯМОЙ ЭФИР -->
+    <div id="tab-live" class="tab-content">
+      <div class="live-header">
+        <span style="font-size:13px; font-weight:600;"><span class="live-dot"></span>Прямой эфир</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="liveFilterToggle" class="seg-btn" onclick="toggleLiveFilter()" title="Авто-критик после ответа">Фильтр: ВЫКЛ</button>
+          <button onclick="clearLiveChat()" style="padding:5px 9px; font-size:12px;">Сброс</button>
+        </div>
+      </div>
+
+      <div id="liveChat" class="live-chat"></div>
+
+      <div class="status-row" style="margin-top:4px;">
+        <div id="liveStatus" class="status"></div>
+        <button id="stopLiveBtn" class="stop-btn" onclick="abortActiveStream()">Стоп</button>
+      </div>
+
+      <div class="live-input-bar">
+        <textarea id="liveInput" rows="1" placeholder="Пиши в реальном времени: добей строку, дай панч, смени ритм..."></textarea>
+        <button class="primary" id="liveSendBtn" onclick="sendLiveMessage()">→</button>
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 3: ЧЕРНОВИК -->
     <div id="tab-draft" class="tab-content">
       <div class="meta-bar">
         <span>Черновик (автосохранение)</span>
@@ -242,7 +542,7 @@
       </div>
     </div>
 
-    <!-- ВКЛАДКА 3: НАСТРОЙКИ -->
+    <!-- ВКЛАДКА 4: НАСТРОЙКИ И ПАМЯТЬ -->
     <div id="tab-settings" class="tab-content">
       <div class="field-group">
         <label for="apiKeyInput">Gemini API Key (AIza...)</label>
@@ -259,7 +559,7 @@
 
       <div class="field-group">
         <label for="promptInput">Мастер-промпт и эталоны</label>
-        <textarea id="promptInput" rows="12"></textarea>
+        <textarea id="promptInput" rows="10"></textarea>
       </div>
 
       <div class="btn-grid">
@@ -267,12 +567,28 @@
         <button onclick="resetPrompt()">Сбросить промпт</button>
       </div>
       <div id="settingsStatus" class="status"></div>
+
+      <!-- ПАМЯТЬ САМООБУЧЕНИЯ -->
+      <div class="memory-section">
+        <div class="meta-bar">
+          <span style="text-transform:uppercase; letter-spacing:0.5px;">Выученные ошибки (<span id="badCount">0</span>)</span>
+          <button onclick="clearMemory('bad')" style="padding:4px 8px; font-size:11px; color:var(--danger);">Очистить</button>
+        </div>
+        <div id="badMemoryList" class="memory-list"></div>
+
+        <div class="meta-bar" style="margin-top:12px;">
+          <span style="text-transform:uppercase; letter-spacing:0.5px;">Запомненные эталоны (<span id="goodCount">0</span>)</span>
+          <button onclick="clearMemory('good')" style="padding:4px 8px; font-size:11px; color:var(--danger);">Очистить</button>
+        </div>
+        <div id="goodMemoryList" class="memory-list"></div>
+      </div>
     </div>
   </div>
 
   <!-- НИЖНЯЯ НАВИГАЦИЯ -->
   <nav class="nav">
     <button id="nav-gen" class="active" onclick="switchTab('gen')">Генератор</button>
+    <button id="nav-live" onclick="switchTab('live')">Эфир</button>
     <button id="nav-draft" onclick="switchTab('draft')">Черновик</button>
     <button id="nav-settings" onclick="switchTab('settings')">Настройки</button>
   </nav>
@@ -315,21 +631,44 @@
       "завод и станки", "советский санаторий", "судебное заседание"
     ];
 
-    // Инициализация сохранённых данных
+    // Элементы DOM
     const apiKeyInput = document.getElementById('apiKeyInput');
     const modelSelect = document.getElementById('modelSelect');
     const promptInput = document.getElementById('promptInput');
     const draftArea = document.getElementById('draftArea');
+    const refInput = document.getElementById('refInput');
+    const refBadge = document.getElementById('refBadge');
 
+    // Состояние
+    let filterPasses = parseInt(localStorage.getItem('filter_passes') || '3', 10);
+    let liveAutoFilter = localStorage.getItem('live_auto_filter') === '1';
+    let goodMemory = JSON.parse(localStorage.getItem('ai_memory_good') || '[]');
+    let badMemory = JSON.parse(localStorage.getItem('ai_memory_bad') || '[]');
+    let liveHistory = []; // { role: 'user'|'model', text: string }
+    let activeAbortController = null;
+    let pendingMistakeText = '';
+
+    // Инициализация сохранённых данных
     apiKeyInput.value = localStorage.getItem('gemini_api_key') || '';
     modelSelect.value = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
     promptInput.value = localStorage.getItem('master_prompt') || DEFAULT_PROMPT;
     draftArea.value = localStorage.getItem('lyrics_draft') || '';
+    refInput.value = localStorage.getItem('lyrics_ref') || '';
+
     updateDraftStats();
+    updateRefBadge();
+    setFilterPasses(filterPasses);
+    updateLiveFilterUI();
+    renderMemoryLists();
 
     draftArea.addEventListener('input', () => {
       localStorage.setItem('lyrics_draft', draftArea.value);
       updateDraftStats();
+    });
+
+    refInput.addEventListener('input', () => {
+      localStorage.setItem('lyrics_ref', refInput.value);
+      updateRefBadge();
     });
 
     function updateDraftStats() {
@@ -337,11 +676,37 @@
       document.getElementById('draftStats').textContent = `${lines} строк`;
     }
 
+    function updateRefBadge() {
+      const len = refInput.value.trim().length;
+      refBadge.textContent = len ? `${len} симв.` : 'пусто';
+    }
+
+    function setFilterPasses(n) {
+      filterPasses = n;
+      localStorage.setItem('filter_passes', String(n));
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`pass-${i}`).classList.toggle('active', i === n);
+      });
+    }
+
+    function toggleLiveFilter() {
+      liveAutoFilter = !liveAutoFilter;
+      localStorage.setItem('live_auto_filter', liveAutoFilter ? '1' : '0');
+      updateLiveFilterUI();
+    }
+
+    function updateLiveFilterUI() {
+      const btn = document.getElementById('liveFilterToggle');
+      btn.textContent = liveAutoFilter ? 'Фильтр: ВКЛ' : 'Фильтр: ВЫКЛ';
+      btn.classList.toggle('active', liveAutoFilter);
+    }
+
     function switchTab(tab) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav button').forEach(el => el.classList.remove('active'));
       document.getElementById(`tab-${tab}`).classList.add('active');
       document.getElementById(`nav-${tab}`).classList.add('active');
+      if (tab === 'settings') renderMemoryLists();
     }
 
     function saveSettings() {
@@ -362,22 +727,177 @@
       setTimeout(() => st.textContent = '', 2000);
     }
 
-    async function runAI(mode) {
+    // Сборка системного промпта с учётом самообучения и референса
+    function buildSystemPrompt(includeRef = false) {
+      let base = localStorage.getItem('master_prompt') || DEFAULT_PROMPT;
+
+      if (badMemory.length > 0) {
+        base += `\n\n# ВЫУЧЕННЫЕ ОШИБКИ (СТРОГО НЕ ПОВТОРЯТЬ)\n` +
+          badMemory.map((r, i) => `${i + 1}. ${r}`).join('\n');
+      }
+
+      if (goodMemory.length > 0) {
+        base += `\n\n# ЛИЧНЫЕ ЭТАЛОНЫ АВТОРА (ОРИЕНТИРУЙСЯ НА ЭТОТ ВКУС)\n` +
+          goodMemory.map(g => `- ${g}`).join('\n');
+      }
+
+      const ref = refInput.value.trim();
+      if (includeRef && ref) {
+        base += `\n\n# РЕФЕРЕНС ТРЕКА (ПЕРЕНИМАЙ РИТМ, ИНТОНАЦИЮ И МЕХАНИКУ ПАНЧЕЙ, НО НЕ КОПИРУЙ СТРОКИ)\n${ref}`;
+      }
+
+      return base;
+    }
+
+    function getApiConfig() {
       const apiKey = (localStorage.getItem('gemini_api_key') || apiKeyInput.value).trim();
       const model = localStorage.getItem('gemini_model') || modelSelect.value;
-      const systemPrompt = localStorage.getItem('master_prompt') || DEFAULT_PROMPT;
+      return { apiKey, model };
+    }
+
+    function abortActiveStream() {
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+      }
+    }
+
+    // Стриминговый запрос к Gemini (работает в реальном времени)
+    async function streamGemini({ systemPrompt, contents, temperature = 0.9, onChunk }) {
+      const { apiKey, model } = getApiConfig();
+      if (!apiKey) throw new Error('Сначала вставь Gemini API-ключ во вкладке «Настройки».');
+
+      activeAbortController = new AbortController();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: activeAbortController.signal,
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: { temperature }
+        })
+      });
+
+      if (!response.ok) {
+        let errMsg = `Ошибка API (${response.status})`;
+        try {
+          const errData = await response.json();
+          if (errData.error?.message) errMsg = errData.error.message;
+        } catch (_) {}
+        throw new Error(errMsg);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let fullText = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const jsonStr = line.slice(6).trim();
+          if (!jsonStr || jsonStr === '[DONE]') continue;
+          try {
+            const parsed = JSON.parse(jsonStr);
+            const chunk = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (chunk) {
+              fullText += chunk;
+              if (onChunk) onChunk(fullText);
+            }
+          } catch (_) {}
+        }
+      }
+
+      activeAbortController = null;
+      if (!fullText.trim()) throw new Error('Пустой ответ от модели.');
+      return fullText.trim();
+    }
+
+    // Обычный быстрый запрос (для скрытого анализа ошибок и эталонов)
+    async function quickGemini(systemPrompt, userText) {
+      const { apiKey, model } = getApiConfig();
+      if (!apiKey) throw new Error('Нет API-ключа.');
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userText }] }],
+          generationConfig: { temperature: 0.4 }
+        })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error?.message || `Ошибка API (${response.status})`);
+      return (data.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+    }
+
+    // Многоступенчатая фильтрация результата
+    async function runFilterPipeline(initialText, seed, systemPrompt, totalPasses, statusEl, onUpdate) {
+      let currentText = initialText;
+
+      if (totalPasses >= 2) {
+        statusEl.textContent = `Фильтр 2/${totalPasses}: Вырезаю клише, воду и слабые рифмы...`;
+        const pass2Prompt = `Вот черновой вариант по теме "${seed}":\n\n${currentText}\n\nЗАДАЧА (ЖЁСТКАЯ ФИЛЬТРАЦИЯ):\n1. Безжалостно вырежи всё банальное, квадратные рифмы, пафос, ИИ-штампы и воду.\n2. Проверь каждую строку на соответствие всем запретам и выученным ошибкам.\n3. Слабые строки замени на более острые, бытовые и неожиданные.\nВыдай ТОЛЬКО очищенный и усиленный текст, без комментариев и пояснений.`;
+
+        currentText = await streamGemini({
+          systemPrompt,
+          contents: [{ role: 'user', parts: [{ text: pass2Prompt }] }],
+          temperature: 0.8,
+          onChunk: onUpdate
+        });
+      }
+
+      if (totalPasses >= 3) {
+        statusEl.textContent = `Фильтр 3/${totalPasses}: Дотачиваю панчи, сломы и живой ритм...`;
+        const pass3Prompt = `Вот текст после первой чистки:\n\n${currentText}\n\nЗАДАЧА (ФИНАЛЬНАЯ ДОВОДКА):\n1. Сделай сломы ожидания резче, а формулировки — короче и разговорнее (чтобы звучало как живой голос, а не текст на бумаге).\n2. Убедись, что нигде нет лишних объяснений в лоб — оставь воздух и скрытые мостики.\n3. Оставь только самые убойные строки.\nВыдай ТОЛЬКО финальный вариант, без вступлений.`;
+
+        currentText = await streamGemini({
+          systemPrompt,
+          contents: [{ role: 'user', parts: [{ text: pass3Prompt }] }],
+          temperature: 0.75,
+          onChunk: onUpdate
+        });
+      }
+
+      return currentText;
+    }
+
+    // ОСНОВНОЙ ГЕНЕРАТОР (с поддержкой всех старых режимов + референс + мульти-фильтр)
+    async function runAI(mode) {
       const seed = document.getElementById('seedInput').value.trim();
+      const ref = refInput.value.trim();
       const statusMsg = document.getElementById('statusMsg');
       const outputBox = document.getElementById('outputBox');
       const outputActions = document.getElementById('outputActions');
+      const feedbackActions = document.getElementById('feedbackActions');
+      const stopBtn = document.getElementById('stopGenBtn');
 
-      if (!apiKey) {
+      closeMistakeBox();
+
+      if (!getApiConfig().apiKey) {
         statusMsg.textContent = 'Сначала вставь Gemini API-ключ во вкладке «Настройки».';
         statusMsg.className = 'status error';
         return;
       }
 
-      if (!seed) {
+      if (mode === 'ref' && !ref) {
+        document.getElementById('refDetails').open = true;
+        statusMsg.textContent = 'Вставь текст референса в поле «Референс готового трека».';
+        statusMsg.className = 'status error';
+        return;
+      }
+
+      if (!seed && mode !== 'ref') {
         statusMsg.textContent = 'Напиши хоть пару слов в поле «Зерно».';
         statusMsg.className = 'status error';
         return;
@@ -389,45 +909,371 @@
       } else if (mode === 'clash') {
         const sphere = RANDOM_SPHERES[Math.floor(Math.random() * RANDOM_SPHERES.length)];
         userTask = `Зерно: "${seed}".\nПринудительно столкни эту тему со сферой: "${sphere}". Выдай 6–8 жёстких, неочевидных заходов или панчей на стыке этих двух миров.`;
+      } else if (mode === 'ref') {
+        userTask = `РЕФЕРЕНС:\n"""\n${ref}\n"""\n\n${seed ? `МОЁ ЗЕРНО / ТЕМА: "${seed}".` : 'ТЕМА: свободная, близкая по настроению к референсу.'}\n\nРазбери внутри себя ритмику, длину строк, способ построения панчей и иронию этого референса — и напиши 8–10 абсолютно новых, оригинальных панчей и строк в этой же механике. Не копируй фразы и рифмы из референса.`;
       } else {
         userTask = `Зерно: "${seed}".\nРазверни это в 8–12 сильных, отфильтрованных рэп-строк строго по правилам из системного промпта.`;
       }
 
-      statusMsg.textContent = 'Генерирую...';
+      const systemPrompt = buildSystemPrompt(mode === 'ref' || !!ref);
+
       statusMsg.className = 'status';
-      outputBox.style.display = 'none';
+      statusMsg.textContent = `Проход 1/${filterPasses}: Генерирую в прямом эфире...`;
+      outputBox.textContent = '';
+      outputBox.style.display = 'block';
       outputActions.style.display = 'none';
+      feedbackActions.style.display = 'none';
+      stopBtn.style.display = 'inline-block';
 
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: userTask }] }],
-            generationConfig: { temperature: 0.9 }
-          })
+        let result = await streamGemini({
+          systemPrompt,
+          contents: [{ role: 'user', parts: [{ text: userTask }] }],
+          temperature: 0.9,
+          onChunk: (txt) => { outputBox.textContent = txt; }
         });
 
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error?.message || `Ошибка API (${response.status})`);
+        if (filterPasses > 1) {
+          result = await runFilterPipeline(
+            result,
+            seed || 'по референсу',
+            systemPrompt,
+            filterPasses,
+            statusMsg,
+            (txt) => { outputBox.textContent = txt; }
+          );
         }
 
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error('Пустой ответ от модели.');
-
-        outputBox.textContent = text.trim();
-        outputBox.style.display = 'block';
+        outputBox.textContent = result;
         outputActions.style.display = 'flex';
-        statusMsg.textContent = '';
+        feedbackActions.style.display = 'flex';
+        statusMsg.textContent = filterPasses > 1 ? `Готово (пройдено фильтров: ${filterPasses}).` : 'Готово.';
       } catch (err) {
-        statusMsg.textContent = `Ошибка: ${err.message}`;
-        statusMsg.className = 'status error';
+        if (err.name === 'AbortError') {
+          statusMsg.textContent = 'Остановлено.';
+          if (outputBox.textContent.trim()) {
+            outputActions.style.display = 'flex';
+            feedbackActions.style.display = 'flex';
+          }
+        } else {
+          statusMsg.textContent = `Ошибка: ${err.message}`;
+          statusMsg.className = 'status error';
+        }
+      } finally {
+        stopBtn.style.display = 'none';
       }
     }
 
+    // Дополнительный ручной прогон фильтра по текущему выводу
+    async function runExtraFilter() {
+      const outputBox = document.getElementById('outputBox');
+      const statusMsg = document.getElementById('statusMsg');
+      const stopBtn = document.getElementById('stopGenBtn');
+      const current = outputBox.textContent.trim();
+      if (!current) return;
+
+      statusMsg.className = 'status';
+      statusMsg.textContent = 'Дополнительный фильтр: выжимаю максимум...';
+      stopBtn.style.display = 'inline-block';
+
+      try {
+        const systemPrompt = buildSystemPrompt(true);
+        const prompt = `Возьми этот текст и пропусти через максимально жёсткий фильтр:\n\n${current}\n\nУбери всё среднее, оставь и докрути только самые острые, нестандартные строки с мощным сломом. Без пояснений.`;
+        const res = await streamGemini({
+          systemPrompt,
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          temperature: 0.78,
+          onChunk: (txt) => { outputBox.textContent = txt; }
+        });
+        outputBox.textContent = res;
+        statusMsg.textContent = 'Отфильтровано ещё раз.';
+      } catch (err) {
+        statusMsg.textContent = err.name === 'AbortError' ? 'Остановлено.' : `Ошибка: ${err.message}`;
+        if (err.name !== 'AbortError') statusMsg.className = 'status error';
+      } finally {
+        stopBtn.style.display = 'none';
+      }
+    }
+
+    // САМООБУЧЕНИЕ: ЗАПОМНИТЬ УДАЧНОЕ
+    async function learnGood(text, statusElId = 'statusMsg') {
+      const st = document.getElementById(statusElId);
+      if (!text || !text.trim()) return;
+      st.className = 'status';
+      st.textContent = 'Запоминаю удачный стиль...';
+
+      try {
+        const extracted = await quickGemini(
+          'Ты извлекаешь эталонные строки для обучения автора. Отвечай только самой строкой или 2 строками, без кавычек и пояснений.',
+          `Выбери 1-2 самые сильные, оригинальные строки из этого текста, чтобы запомнить их как эталон вкуса:\n\n${text}`
+        );
+        const entry = extracted || text.split('\n')[0];
+        if (!goodMemory.includes(entry)) {
+          goodMemory.unshift(entry);
+          if (goodMemory.length > 20) goodMemory.pop();
+          localStorage.setItem('ai_memory_good', JSON.stringify(goodMemory));
+          renderMemoryLists();
+        }
+        st.textContent = 'Запомнил как эталон 👍';
+        setTimeout(() => { if (st.textContent.includes('Запомнил')) st.textContent = ''; }, 2500);
+      } catch (err) {
+        st.textContent = `Ошибка памяти: ${err.message}`;
+        st.className = 'status error';
+      }
+    }
+
+    // САМООБУЧЕНИЕ: ЗАПОМНИТЬ ОШИБКУ
+    function openMistakeBox(customText = null) {
+      pendingMistakeText = customText !== null ? customText : document.getElementById('outputBox').textContent;
+      document.getElementById('mistakeNote').value = '';
+      document.getElementById('mistakeBox').style.display = 'block';
+      document.getElementById('mistakeNote').focus();
+    }
+
+    function closeMistakeBox() {
+      document.getElementById('mistakeBox').style.display = 'none';
+    }
+
+    async function submitMistake() {
+      const note = document.getElementById('mistakeNote').value.trim();
+      const st = document.getElementById('statusMsg');
+      closeMistakeBox();
+      await learnMistakeCore(pendingMistakeText, note, st);
+    }
+
+    async function learnMistakeCore(badText, userNote, statusEl) {
+      statusEl.className = 'status';
+      statusEl.textContent = 'Разбираю ошибку и записываю правило...';
+
+      try {
+        const analysisPrompt = `Неудачный сгенерированный текст:\n"""\n${badText}\n"""\nКомментарий автора: "${userNote || 'Не зашло, звучит слабо/шаблонно'}".\n\nСформулируй 1 короткое, конкретное и жёсткое правило-запрет (до 18 слов), чтобы модель больше никогда не допускала такую ошибку. Выдай ТОЛЬКО само правило.`;
+
+        const rule = await quickGemini(
+          'Ты аналитик ошибок нейросети. Формулируешь короткие чёткие правила-запреты на русском.',
+          analysisPrompt
+        );
+
+        const finalRule = rule || userNote || 'Избегать шаблонных формулировок и слабых панчей.';
+        badMemory.unshift(finalRule);
+        if (badMemory.length > 25) badMemory.pop();
+        localStorage.setItem('ai_memory_bad', JSON.stringify(badMemory));
+        renderMemoryLists();
+
+        statusEl.textContent = `Урок выучен: «${finalRule}»`;
+      } catch (err) {
+        statusEl.textContent = `Ошибка обучения: ${err.message}`;
+        statusEl.className = 'status error';
+      }
+    }
+
+    // Рендер памяти в настройках
+    function renderMemoryLists() {
+      const badEl = document.getElementById('badMemoryList');
+      const goodEl = document.getElementById('goodMemoryList');
+      document.getElementById('badCount').textContent = badMemory.length;
+      document.getElementById('goodCount').textContent = goodMemory.length;
+
+      badEl.innerHTML = '';
+      if (badMemory.length === 0) {
+        badEl.innerHTML = '<div class="status">Пока нет записанных ошибок. Жми 👎 под слабыми ответами.</div>';
+      } else {
+        badMemory.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'memory-item';
+          const span = document.createElement('span');
+          span.textContent = item;
+          const del = document.createElement('button');
+          del.textContent = '×';
+          del.onclick = () => {
+            badMemory.splice(idx, 1);
+            localStorage.setItem('ai_memory_bad', JSON.stringify(badMemory));
+            renderMemoryLists();
+          };
+          row.append(span, del);
+          badEl.appendChild(row);
+        });
+      }
+
+      goodEl.innerHTML = '';
+      if (goodMemory.length === 0) {
+        goodEl.innerHTML = '<div class="status">Пока нет эталонов. Жми 👍 под удачными строками.</div>';
+      } else {
+        goodMemory.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'memory-item';
+          const span = document.createElement('span');
+          span.textContent = item;
+          const del = document.createElement('button');
+          del.textContent = '×';
+          del.onclick = () => {
+            goodMemory.splice(idx, 1);
+            localStorage.setItem('ai_memory_good', JSON.stringify(goodMemory));
+            renderMemoryLists();
+          };
+          row.append(span, del);
+          goodEl.appendChild(row);
+        });
+      }
+    }
+
+    function clearMemory(type) {
+      if (!confirm('Очистить этот список памяти?')) return;
+      if (type === 'bad') {
+        badMemory = [];
+        localStorage.removeItem('ai_memory_bad');
+      } else {
+        goodMemory = [];
+        localStorage.removeItem('ai_memory_good');
+      }
+      renderMemoryLists();
+    }
+
+    // ПРЯМОЙ ЭФИР (живой диалог со стримингом)
+    async function sendLiveMessage() {
+      const input = document.getElementById('liveInput');
+      const chat = document.getElementById('liveChat');
+      const statusEl = document.getElementById('liveStatus');
+      const stopBtn = document.getElementById('stopLiveBtn');
+      const sendBtn = document.getElementById('liveSendBtn');
+      const text = input.value.trim();
+
+      if (!text) return;
+      if (!getApiConfig().apiKey) {
+        statusEl.textContent = 'Вставь Gemini API-ключ во вкладке «Настройки».';
+        statusEl.className = 'status error';
+        return;
+      }
+
+      input.value = '';
+      liveHistory.push({ role: 'user', text });
+
+      const userDiv = document.createElement('div');
+      userDiv.className = 'msg user';
+      userDiv.textContent = text;
+      chat.appendChild(userDiv);
+
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'msg ai';
+      const aiTextEl = document.createElement('div');
+      aiDiv.appendChild(aiTextEl);
+      chat.appendChild(aiDiv);
+      chat.scrollTop = chat.scrollHeight;
+
+      const contents = liveHistory.map(m => ({
+        role: m.role,
+        parts: [{ text: m.text }]
+      }));
+
+      const systemPrompt = buildSystemPrompt(true);
+      statusEl.className = 'status';
+      statusEl.textContent = 'В эфире...';
+      stopBtn.style.display = 'inline-block';
+      sendBtn.disabled = true;
+
+      try {
+        let reply = await streamGemini({
+          systemPrompt,
+          contents,
+          temperature: 0.9,
+          onChunk: (txt) => {
+            aiTextEl.textContent = txt;
+            chat.scrollTop = chat.scrollHeight;
+          }
+        });
+
+        if (liveAutoFilter) {
+          reply = await runFilterPipeline(
+            reply,
+            text,
+            systemPrompt,
+            2,
+            statusEl,
+            (txt) => {
+              aiTextEl.textContent = txt;
+              chat.scrollTop = chat.scrollHeight;
+            }
+          );
+        }
+
+        aiTextEl.textContent = reply;
+        liveHistory.push({ role: 'model', text: reply });
+        attachLiveActions(aiDiv, aiTextEl, statusEl);
+        statusEl.textContent = '';
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          statusEl.textContent = 'Остановлено.';
+          if (aiTextEl.textContent.trim()) {
+            liveHistory.push({ role: 'model', text: aiTextEl.textContent.trim() });
+            attachLiveActions(aiDiv, aiTextEl, statusEl);
+          }
+        } else {
+          statusEl.textContent = `Ошибка: ${err.message}`;
+          statusEl.className = 'status error';
+          liveHistory.pop();
+        }
+      } finally {
+        stopBtn.style.display = 'none';
+        sendBtn.disabled = false;
+        chat.scrollTop = chat.scrollHeight;
+      }
+    }
+
+    function attachLiveActions(container, textEl, statusEl) {
+      const bar = document.createElement('div');
+      bar.className = 'msg-actions';
+
+      const bCopy = document.createElement('button');
+      bCopy.textContent = 'Копировать';
+      bCopy.onclick = () => {
+        navigator.clipboard.writeText(textEl.textContent);
+        statusEl.textContent = 'Скопировано.';
+        setTimeout(() => statusEl.textContent = '', 1500);
+      };
+
+      const bDraft = document.createElement('button');
+      bDraft.textContent = '+ Черновик';
+      bDraft.onclick = () => {
+        const cur = draftArea.value.trim();
+        draftArea.value = cur ? `${cur}\n\n${textEl.textContent}` : textEl.textContent;
+        localStorage.setItem('lyrics_draft', draftArea.value);
+        updateDraftStats();
+        statusEl.textContent = 'Добавлено в черновик.';
+        setTimeout(() => statusEl.textContent = '', 1500);
+      };
+
+      const bGood = document.createElement('button');
+      bGood.className = 'ok-btn';
+      bGood.textContent = '👍';
+      bGood.onclick = () => learnGood(textEl.textContent, 'liveStatus');
+
+      const bBad = document.createElement('button');
+      bBad.className = 'danger-btn';
+      bBad.textContent = '👎';
+      bBad.onclick = () => {
+        const reason = prompt('Что именно не так? (можно оставить пустым)') || '';
+        learnMistakeCore(textEl.textContent, reason, statusEl);
+      };
+
+      bar.append(bCopy, bDraft, bGood, bBad);
+      container.appendChild(bar);
+    }
+
+    function clearLiveChat() {
+      liveHistory = [];
+      document.getElementById('liveChat').innerHTML = '';
+      document.getElementById('liveStatus').textContent = 'Эфир очищен.';
+      setTimeout(() => document.getElementById('liveStatus').textContent = '', 1500);
+    }
+
+    // Отправка по Enter в эфире (Shift+Enter — перенос)
+    document.getElementById('liveInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendLiveMessage();
+      }
+    });
+
+    // Старые функции копирования и черновика
     function copyOutput() {
       const text = document.getElementById('outputBox').textContent;
       navigator.clipboard.writeText(text);
