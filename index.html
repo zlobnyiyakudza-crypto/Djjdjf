@@ -545,16 +545,15 @@
     <!-- ВКЛАДКА 4: НАСТРОЙКИ И ПАМЯТЬ -->
     <div id="tab-settings" class="tab-content">
       <div class="field-group">
-        <label for="apiKeyInput">Gemini API Key (AIza...)</label>
-        <input type="password" id="apiKeyInput" placeholder="Вставь ключ из Google AI Studio" />
+        <label for="apiKeyInput">Ссылка на Cloudflare Worker (или API Key)</label>
+        <input type="text" id="apiKeyInput" placeholder="https://твой-воркер.workers.dev/" />
       </div>
 
       <div class="field-group">
         <label for="modelSelect">Модель</label>
         <select id="modelSelect">
-          <option value="gemini-3.8-flash">Gemini 3.8 Flash (быстрая, новая)</option>
-          <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro (умнее)</option>
-          <option value="gemini-4-argon">Gemini 4 Argon (макс. качество)</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (быстрая)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro (умнее)</option>
         </select>
       </div>
 
@@ -602,23 +601,18 @@
     }
 
     const DEFAULT_PROMPT = `# РОЛЬ
-Ты — сильный андеграундный автор текстов на русском языке (современный ру-рэп / альтернатива). Твоя задача — писать плотные, ритмичные, ироничные строки под бит, в которых вообще не чувствуется нейросеть.
-
-# РИФМА И РИТМ (ОБЯЗАТЕЛЬНО)
-1. НИКАКОГО белого стиха, верлибра и прозы, нарезанной на строки (кроме случаев, когда я сам прошу нерифмованные заметки).
-2. Всегда рифмуй строки по схеме AABB или ABAB. Используй чёткие созвучия по ударным гласным, двойные/составные рифмы и внутренние рифмы — но без примитивных школьных квадратов на глаголы.
-3. Держи ровный грув и сопоставимую длину строк (обычно 8–13 слогов), чтобы текст реально качал при чтении вслух под бит.
+Ты — сильный андеграундный автор текстов на русском языке (современный ру-рэп / альтернатива). Твоя задача — писать острые, ироничные, нестандартные строки, в которых вообще не чувствуется нейросеть.
 
 # ЖЁСТКИЕ ЗАПРЕТЫ
 1. Никаких ИИ-клише и пафоса: «неон», «тени прошлого», «путь наверх», «огонь внутри», «маски», «игра без правил», «в потоке», «холодный как лёд», «боль», «привкус».
-2. БАН на псевдо-артхаусные нейро-метафоры («килограмм тишины», «литры пустоты», «пин-код от лица», «флешка вместо лёгких») и книжный синтаксис с причастными оборотами («спрессован туго», «глядит с тоской»).
-3. БАН на слово «Бро» и дефолтную тему «рэп про рэп» (хейтеры, палёнка, фальшивые кенты), если я не просил об этом сам.
+2. БАН на слово «Бро» и дефолтную тему «рэп про рэп» (хейтеры, палёнка, фальшивые кенты), если я не просил об этом сам.
+3. Никаких квадратных школьных рифм ради рифмы. Используй грязные созвучия, ассонансы и живой ритм.
 4. НЕ используй эдлибы в скобках.
-5. Только живая разговорная речь, короткие рубленые фразы, естественный порядок слов.
+5. Живая разговорная речь, без неестественного порядка слов.
 
 # ПРИЁМЫ
-- Бытовая конкретика и чёрная ирония: сталкивай внутреннее состояние с максимально приземлённой деталью из реальной жизни.
-- Слом ожидания: первая часть строчки звучит серьёзно, вторая резко ломает её.
+- Бытовой сюрреализм и чёрная ирония: сталкивай эмоцию с максимально приземлённой деталью.
+- Слом ожидания: первая часть строчки звучит серьёзно, вторая ломает её.
 - Скрытые ассоциативные мостики, без разжёвывания в лоб.
 
 # ЭТАЛОНЫ УРОВНЯ
@@ -656,12 +650,7 @@
 
     // Инициализация сохранённых данных
     apiKeyInput.value = localStorage.getItem('gemini_api_key') || '';
-    let savedModel = localStorage.getItem('gemini_model') || 'gemini-3.8-flash';
-    if (savedModel.startsWith('gemini-2.5')) {
-      savedModel = 'gemini-3.8-flash';
-      localStorage.setItem('gemini_model', savedModel);
-    }
-    modelSelect.value = savedModel;
+    modelSelect.value = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
     promptInput.value = localStorage.getItem('master_prompt') || DEFAULT_PROMPT;
     draftArea.value = localStorage.getItem('lyrics_draft') || '';
     refInput.value = localStorage.getItem('lyrics_ref') || '';
@@ -762,8 +751,28 @@
 
     function getApiConfig() {
       const apiKey = (localStorage.getItem('gemini_api_key') || apiKeyInput.value).trim();
-      const model = localStorage.getItem('gemini_model') || modelSelect.value || 'gemini-3.8-flash';
+      const model = localStorage.getItem('gemini_model') || modelSelect.value;
       return { apiKey, model };
+    }
+
+    // Автоматически определяет: вставлена ссылка на Cloudflare Worker или обычный API-ключ
+    function buildApiUrl(model, isStream = false) {
+      const { apiKey } = getApiConfig();
+      if (!apiKey) throw new Error('Сначала вставь ссылку на воркер или API-ключ во вкладке «Настройки».');
+
+      const action = isStream ? 'streamGenerateContent' : 'generateContent';
+      const isProxyUrl = /^https?:\/\//i.test(apiKey);
+
+      if (isProxyUrl) {
+        const baseUrl = apiKey.replace(/\/+$/, '');
+        const query = isStream ? '?alt=sse' : '';
+        return `${baseUrl}/v1beta/models/${model}:${action}${query}`;
+      } else {
+        const query = isStream
+          ? `?alt=sse&key=${encodeURIComponent(apiKey)}`
+          : `?key=${encodeURIComponent(apiKey)}`;
+        return `https://generativelanguage.googleapis.com/v1beta/models/${model}:${action}${query}`;
+      }
     }
 
     function abortActiveStream() {
@@ -775,11 +784,10 @@
 
     // Стриминговый запрос к Gemini (работает в реальном времени)
     async function streamGemini({ systemPrompt, contents, temperature = 0.9, onChunk }) {
-      const { apiKey, model } = getApiConfig();
-      if (!apiKey) throw new Error('Сначала вставь Gemini API-ключ во вкладке «Настройки».');
+      const { model } = getApiConfig();
+      const url = buildApiUrl(model, true);
 
       activeAbortController = new AbortController();
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
 
       const response = await fetch(url, {
         method: 'POST',
@@ -835,9 +843,8 @@
 
     // Обычный быстрый запрос (для скрытого анализа ошибок и эталонов)
     async function quickGemini(systemPrompt, userText) {
-      const { apiKey, model } = getApiConfig();
-      if (!apiKey) throw new Error('Нет API-ключа.');
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const { model } = getApiConfig();
+      const url = buildApiUrl(model, false);
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -853,15 +860,12 @@
     }
 
     // Многоступенчатая фильтрация результата
-    async function runFilterPipeline(initialText, seed, systemPrompt, totalPasses, statusEl, onUpdate, mode = 'lines') {
+    async function runFilterPipeline(initialText, seed, systemPrompt, totalPasses, statusEl, onUpdate) {
       let currentText = initialText;
-      const keepRhymeRule = mode === 'angles'
-        ? 'Формат — короткие нерифмованные заметки.'
-        : 'КРИТИЧНО: ОБЯЗАТЕЛЬНО СОХРАНИ ИЛИ ПОЧИНИ РИФМУ (AABB или ABAB по ударным гласным) и ровный ритм под бит. КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО превращать текст в белый стих или прозу ради метафор.';
 
       if (totalPasses >= 2) {
-        statusEl.textContent = `Фильтр 2/${totalPasses}: Чищу клише и проверяю рифму...`;
-        const pass2Prompt = `Вот черновой вариант по теме "${seed}":\n\n${currentText}\n\nЗАДАЧА (ЖЁСТКАЯ ФИЛЬТРАЦИЯ):\n1. Безжалостно вырежи пафос, ИИ-штампы, книжные обороты и артхаусный бред («килограмм тишины» и т.п.).\n2. ${keepRhymeRule}\n3. Проверь каждую строку на соответствие запретам и выученным ошибкам. Слабые строки перепиши живее и разговорнее.\nВыдай ТОЛЬКО очищенный и усиленный текст, без комментариев и пояснений.`;
+        statusEl.textContent = `Фильтр 2/${totalPasses}: Вырезаю клише, воду и слабые рифмы...`;
+        const pass2Prompt = `Вот черновой вариант по теме "${seed}":\n\n${currentText}\n\nЗАДАЧА (ЖЁСТКАЯ ФИЛЬТРАЦИЯ):\n1. Безжалостно вырежи всё банальное, квадратные рифмы, пафос, ИИ-штампы и воду.\n2. Проверь каждую строку на соответствие всем запретам и выученным ошибкам.\n3. Слабые строки замени на более острые, бытовые и неожиданные.\nВыдай ТОЛЬКО очищенный и усиленный текст, без комментариев и пояснений.`;
 
         currentText = await streamGemini({
           systemPrompt,
@@ -872,8 +876,8 @@
       }
 
       if (totalPasses >= 3) {
-        statusEl.textContent = `Фильтр 3/${totalPasses}: Дотачиваю флоу, рифму и сломы...`;
-        const pass3Prompt = `Вот текст после первой чистки:\n\n${currentText}\n\nЗАДАЧА (ФИНАЛЬНАЯ ДОВОДКА ПОД БИТ):\n1. Прочитай строки вслух: сделай формулировки короче, жёстче и разговорнее, чтобы ложилось на бит без запинок.\n2. ${keepRhymeRule}\n3. Усиль сломы ожидания, убери лишнюю воду и объяснения в лоб.\nВыдай ТОЛЬКО финальный вариант, без вступлений.`;
+        statusEl.textContent = `Фильтр 3/${totalPasses}: Дотачиваю панчи, сломы и живой ритм...`;
+        const pass3Prompt = `Вот текст после первой чистки:\n\n${currentText}\n\nЗАДАЧА (ФИНАЛЬНАЯ ДОВОДКА):\n1. Сделай сломы ожидания резче, а формулировки — короче и разговорнее (чтобы звучало как живой голос, а не текст на бумаге).\n2. Убедись, что нигде нет лишних объяснений в лоб — оставь воздух и скрытые мостики.\n3. Оставь только самые убойные строки.\nВыдай ТОЛЬКО финальный вариант, без вступлений.`;
 
         currentText = await streamGemini({
           systemPrompt,
@@ -899,7 +903,7 @@
       closeMistakeBox();
 
       if (!getApiConfig().apiKey) {
-        statusMsg.textContent = 'Сначала вставь Gemini API-ключ во вкладке «Настройки».';
+        statusMsg.textContent = 'Сначала вставь ссылку на воркер или API-ключ во вкладке «Настройки».';
         statusMsg.className = 'status error';
         return;
       }
@@ -922,11 +926,11 @@
         userTask = `Зерно: "${seed}".\nВыдай 8–10 сырых, нерифмованных углов/наблюдений (как заметки в телефоне), как можно нестандартно развернуть эту мысль. Без рифм, коротко и остро.`;
       } else if (mode === 'clash') {
         const sphere = RANDOM_SPHERES[Math.floor(Math.random() * RANDOM_SPHERES.length)];
-        userTask = `Зерно: "${seed}".\nПринудительно столкни эту тему со сферой: "${sphere}". Выдай 6–8 жёстких, неочевидных заходов или рифмованных двустиший на стыке этих двух миров.`;
+        userTask = `Зерно: "${seed}".\nПринудительно столкни эту тему со сферой: "${sphere}". Выдай 6–8 жёстких, неочевидных заходов или панчей на стыке этих двух миров.`;
       } else if (mode === 'ref') {
-        userTask = `РЕФЕРЕНС:\n"""\n${ref}\n"""\n\n${seed ? `МОЁ ЗЕРНО / ТЕМА: "${seed}".` : 'ТЕМА: свободная, близкая по настроению к референсу.'}\n\nРазбери внутри себя ритмику, длину строк, схему рифм и механику панчей этого референса — и напиши 8–10 абсолютно новых, оригинальных рифмованных строк в этой же механике. Не копируй фразы и рифмы из референса.`;
+        userTask = `РЕФЕРЕНС:\n"""\n${ref}\n"""\n\n${seed ? `МОЁ ЗЕРНО / ТЕМА: "${seed}".` : 'ТЕМА: свободная, близкая по настроению к референсу.'}\n\nРазбери внутри себя ритмику, длину строк, способ построения панчей и иронию этого референса — и напиши 8–10 абсолютно новых, оригинальных панчей и строк в этой же механике. Не копируй фразы и рифмы из референса.`;
       } else {
-        userTask = `Зерно: "${seed}".\nРазверни эту мысль в 8–12 плотных рэп-строк (2–3 четверостишия) с чёткой рифмовкой AABB или ABAB и ровным ритмом под бит (8–13 слогов). Держись сути и настроения зерна, не уводи текст в буквальный рассказ про одну случайную локацию. Живая разговорная речь, без белого стиха.`;
+        userTask = `Зерно: "${seed}".\nРазверни это в 8–12 сильных, отфильтрованных рэп-строк строго по правилам из системного промпта.`;
       }
 
       const systemPrompt = buildSystemPrompt(mode === 'ref' || !!ref);
@@ -954,8 +958,7 @@
             systemPrompt,
             filterPasses,
             statusMsg,
-            (txt) => { outputBox.textContent = txt; },
-            mode
+            (txt) => { outputBox.textContent = txt; }
           );
         }
 
@@ -993,7 +996,7 @@
 
       try {
         const systemPrompt = buildSystemPrompt(true);
-        const prompt = `Возьми этот текст и пропусти через жёсткий фильтр:\n\n${current}\n\nУбери всё среднее, книжное и артхаусный бред. ОБЯЗАТЕЛЬНО сохрани (или почини) чёткую рифму и плотный ритм под бит — никакого белого стиха. Докрути панчи и сломы. Без пояснений.`;
+        const prompt = `Возьми этот текст и пропусти через максимально жёсткий фильтр:\n\n${current}\n\nУбери всё среднее, оставь и докрути только самые острые, нестандартные строки с мощным сломом. Без пояснений.`;
         const res = await streamGemini({
           systemPrompt,
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -1154,7 +1157,7 @@
 
       if (!text) return;
       if (!getApiConfig().apiKey) {
-        statusEl.textContent = 'Вставь Gemini API-ключ во вкладке «Настройки».';
+        statusEl.textContent = 'Вставь ссылку на воркер или API-ключ во вкладке «Настройки».';
         statusEl.className = 'status error';
         return;
       }
@@ -1206,8 +1209,7 @@
             (txt) => {
               aiTextEl.textContent = txt;
               chat.scrollTop = chat.scrollHeight;
-            },
-            'lines'
+            }
           );
         }
 
