@@ -552,10 +552,10 @@
       <div class="field-group">
         <label for="modelSelect">Модель</label>
         <select id="modelSelect">
-          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite (быстрая / новая)</option>
-          <option value="gemini-3.5-flash">Gemini 3.5 Flash (баланс)</option>
-          <option value="gemini-3.5-pro">Gemini 3.5 Pro (умнее)</option>
-          <option value="gemini-2.5-pro">Gemini 2.5 Pro (резерв)</option>
+          <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (умнее / бесплатно)</option>
+          <option value="gemini-3.8-flash">Gemini 3.8 Flash (баланс)</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (быстрая)</option>
+          <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro (только платный API)</option>
         </select>
       </div>
 
@@ -654,7 +654,7 @@
     apiKeyInput.value = localStorage.getItem('gemini_api_key') || '';
     const savedModel = localStorage.getItem('gemini_model');
     const validModels = Array.from(modelSelect.options).map(o => o.value);
-    modelSelect.value = validModels.includes(savedModel) ? savedModel : 'gemini-3.5-flash-lite';
+    modelSelect.value = validModels.includes(savedModel) ? savedModel : 'gemini-4-hydrogen';
     localStorage.setItem('gemini_model', modelSelect.value);
 
     promptInput.value = localStorage.getItem('master_prompt') || DEFAULT_PROMPT;
@@ -757,7 +757,7 @@
 
     function getApiConfig() {
       const apiKey = (localStorage.getItem('gemini_api_key') || apiKeyInput.value).trim();
-      const model = modelSelect.value || 'gemini-3.5-flash-lite';
+      const model = modelSelect.value || 'gemini-4-hydrogen';
       return { apiKey, model };
     }
 
